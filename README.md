@@ -1,2 +1,70 @@
 # Final-Project-EDW-Kelompok-6
-Testing whether transfer functions improve ex-ante deep learning forecasts of weekly U.S. gasoline prices using WTI crude oil prices.
+This project tests whether combining a transfer function (TF) with machine learning improves ex-ante forecasts of weekly U.S. regular retail gasoline prices from West Texas Intermediate (WTI) crude oil prices.
+
+Models
+Benchmarks: no-change forecast, ARIMA(1,1,0), and the transfer function
+Learners on raw lag windows: LightGBM, NBEATSx, TimeXer
+Combinations:
+C1: the TF sets the lag window and adds its output as an input
+C2: a network forecasts future shocks from TF residuals
+C3: a weighted average of TF and deep learning price forecasts
+C4: LightGBM using the TF forecast as a feature
+Data
+File	Content	Source
+GASREGW.csv	Weekly U.S. regular gasoline price (USD/gallon)	FRED
+DCOILWTICO.csv	Daily WTI spot price (USD/barrel)	FRED
+Split	Period
+Training	up to 26 December 2022
+Validation	2 January 2023 to 30 December 2024
+Test	6 January 2025 to 30 November 2026
+
+Forecast horizons are 1, 4, and 8 weeks.
+
+Repository files
+
+Keep all files in the same folder.
+
+File	Purpose
+FP_Kelompok6_TF_DeepLearning.ipynb	The complete analysis
+GASREGW.csv, DCOILWTICO.csv	Input data
+locked_results.npz	Stored ML and deep learning forecasts
+README.md	This guide
+How to run
+
+There is a single notebook. Run its cells from top to bottom.
+
+Option A: reproduce the reported results (default)
+
+This uses the stored forecasts in locked_results.npz, so the LightGBM, NBEATSx, and TimeXer models are not retrained.
+
+Open the notebook in Google Colab or Jupyter.
+Place the two CSV files and locked_results.npz beside the notebook. In Colab, the notebook asks you to upload any missing file.
+Keep RETRAIN = False in the first code cell.
+Select Run all.
+
+For a local run, install the dependencies first:
+
+bash
+pip install numpy pandas scipy statsmodels matplotlib openpyxl jinja2 jupyter
+Option B: retrain all models
+Set RETRAIN = True in the first code cell.
+Select Run all. The notebook installs neuralforecast==3.4.1, lightgbm==4.7.0, and a compatible version of pandas.
+If it asks for a restart, restart the session and select Run all again.
+
+Retraining runs on the CPU.
+
+Notebook sections
+Task and pre-specified choices
+Data, descriptive statistics, and stationarity tests
+Transfer function identification and estimation
+Asymmetry analysis
+Ex-ante forecasting and model combinations
+Hyperparameter tuning on the validation data
+Test-period forecasting
+Accuracy, statistical tests, and results around the 2026 conflict
+Robustness checks
+Answers to the research questions
+Saving results and checking reproducibility
+Outputs
+
+The notebook creates results_group6/ and results_group6.zip, containing the figures (PNG), all_tables.xlsx, test_forecasts.csv, and weekly_data.csv. The results_group6/ folder is replaced on every run.
