@@ -1,2 +1,2 @@
 # Final-Project-EDW-Kelompok-6
-One-week-ahead forecasting of U.S. retail gasoline prices from WTI crude oil prices using a transfer function model and deep learning.
+Testing whether transfer functions improve ex-ante deep learning forecasts of weekly U.S. gasoline prices using WTI crude oil prices.
