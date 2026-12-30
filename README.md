@@ -37,9 +37,8 @@ Keep all files in the same folder.
 
 | File | Purpose |
 |---|---|
-| `FP_Kelompok6_TF_DeepLearning.ipynb` | The complete analysis |
+| `CODE.ipynb` | The complete analysis |
 | `GASREGW.csv`, `DCOILWTICO.csv` | Input data |
-| `locked_results.npz` | Stored ML and deep learning forecasts |
 | `README.md` | This guide |
 
 ## How to run
@@ -85,12 +84,6 @@ Retraining runs on the CPU.
 8. Robustness checks
 9. Answers to the research questions
 10. Saving results and checking reproducibility
-
-## Outputs
-
-The notebook creates `results_group6/` and `results_group6.zip`, containing the
-figures (PNG), `all_tables.xlsx`, `test_forecasts.csv`, and `weekly_data.csv`.
-The `results_group6/` folder is replaced on every run.
 
 ## Authors
 
